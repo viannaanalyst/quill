@@ -96,7 +96,6 @@ Carregue a skill **antes** de começar o tipo de trabalho correspondente:
 ## Git
 
 - Repositório **público** `viannaanalyst/quill` (desde 2026-11-17, para a atualização automática), branch `main`. Nunca commite segredos. Autor: viannaanalyst <contato@inovawebtech.com.br>.
-- Commit e push só quando o Gabriel pedir ou autorizar.
 - Cópias de trabalho: VPS (`/home/dev/projetos/quill`) e MacBook (`/Users/gabrielvianna/Projetos/quill`). O Mac monta e testa o app; a sincronização é pelo GitHub.
 
 ## Para quando chegar a hora (pedidos já feitos)
