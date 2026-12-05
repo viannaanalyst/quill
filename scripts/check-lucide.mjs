@@ -2,7 +2,7 @@
 // (`lucide-react/icons/inbox`), nunca do pacote raiz `"lucide-react"`,
 // que puxa todos os ícones para o bundle. Rode com `npm run lint`.
 import { execFileSync } from "node:child_process";
-import { readFileSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -10,7 +10,7 @@ const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const files = execFileSync("git", ["ls-files", "-z", "--cached", "--others", "--exclude-standard"], {
   cwd: root,
   encoding: "utf8",
-}).split("\0").filter((f) => /\.(tsx?|jsx?|mjs|cjs|mts|cts)$/.test(f) && f !== "scripts/check-lucide.mjs");
+}).split("\0").filter((f) => /\.(tsx?|jsx?|mjs|cjs|mts|cts)$/.test(f) && f !== "scripts/check-lucide.mjs" && existsSync(join(root, f))); // ignora apagado e ainda não staged
 
 // from "lucide-react" | import "lucide-react" | import("lucide-react") | require("lucide-react")
 const root_import = /(?:\bfrom\s*|\bimport\s*\(?\s*|\brequire\s*\(\s*)(["'`])lucide-react\1/g;
