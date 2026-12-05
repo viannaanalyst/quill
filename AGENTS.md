@@ -15,7 +15,7 @@ App de e-mail e calendário, **macOS primeiro**, depois Windows. Começou como u
 - **Tauri v2**: app de desktop; a parte nativa fica em Rust, em `src-tauri/`.
 - **React 19 + Vite + TypeScript**: as telas, em `src/`.
 - **CSS puro com tokens** (`src/styles/tokens.css`). Sem biblioteca de componentes com visual pronto (nada de MUI, Chakra ou Ant).
-- Ícones: **Lucide**, importados um a um (`import Inbox from "lucide-react/icons/inbox"`), nunca de `"lucide-react"`.
+- Ícones: **Lucide**, um a um (`lucide-react/icons/inbox`), nunca de `"lucide-react"`; verificado por `npm run lint`.
 - Fonte: **Inter** com tamanho óptico, só o alfabeto latino (`src/assets/fonts/inter-latin-opsz.woff2`, 73 KB), guardada dentro do app para funcionar sem internet.
 - Peças sem visual, quando forem precisas: Radix UI (só os pacotes usados), TanStack Virtual para listas longas.
 - Dados:
@@ -28,6 +28,7 @@ App de e-mail e calendário, **macOS primeiro**, depois Windows. Começou como u
 - `npm install`: instala as dependências.
 - `npm run dev`: só as telas, no navegador (porta 1420). Parâmetros da prévia: `?theme=dark`, `?step=3` (onboarding), `?screen=inbox|trash|read|compose|day|week|month|settings`, `?native=1` (simula a janela do Mac), `?preload=onboarding` (pega estilos vazando entre telas), `?update=1` (finge uma versão nova para ver o ícone de atualização).
 - `npm run build`: confere os tipos e gera `dist/`.
+- `npm run lint`: confere as regras do AGENTS.md que dá para checar sozinho (hoje: ícones Lucide, `scripts/check-lucide.mjs`); o `npm test` roda isso antes.
 - `npm test`: testes das partes das telas sem React (`src/**/*.test.ts`, rodam direto no Node).
 - `npm run tauri dev`: abre o app de verdade. Precisa de Rust; no Mac, também do Xcode.
 - `npm run tauri build`: gera o instalador.
